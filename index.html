@@ -3,334 +3,634 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mohamed Emad — Editorial Portfolio & Cinematic Editor</title>
-    <meta name="description" content="Mohamed Emad — Dark editorial portfolio. Cinematic video editor, content creator, and CapCut Pro specialist. High retention reels, color grading, and viral hooks.">
-    
-    <!-- Google Fonts: Inter (Dennis Sans substitute weight 450/500) & Space Grotesk & Readex Pro -->
+    <title>Mohamed Emad — Pro Cinematic Video Editing</title>
+    <meta name="description" content="محمد عماد — مونتير ومخرج فيديو سينمائي محترف. تحويل اللقطات العادية إلى فيديوهات عالية التفاعل والانتشار عبر CapCut Pro و Premiere Pro و DaVinci Resolve.">
+
+    <!-- Google Fonts: IBM Plex Sans Arabic + Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=Readex+Pro:wght@300;400;450;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Dennis Snellenberg Master CSS -->
+
+    <!-- Apple Flagship Design System -->
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="editorial-body">
-    <!-- Preloader -->
-    <div class="preloader">
-        <div class="loader-content">
-            <div class="logo-loader">MOHAMED EMAD <span class="loader-year">© 2026</span></div>
-            <div class="progress-bar"><div class="progress"></div></div>
-        </div>
-    </div>
+<body>
+    <!-- Top Scroll Progress Hairline -->
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-    <!-- Dennis Magnetic Cursor -->
-    <div class="cursor" id="cursor"></div>
-    <div class="cursor-blur" id="cursor-blur"></div>
-
-    <!-- Dennis Minimal Top Navigation -->
-    <header class="main-header">
-        <div class="nav-container">
-            <a href="#hero" class="brand-link">
-                <span class="brand-copyright">©</span>
-                <span class="brand-name">Code & Motion by Mohamed</span>
+    <!-- ==================== APPLE FROSTED GLASS GLOBAL NAV ==================== -->
+    <header class="apple-nav" id="apple-nav">
+        <div class="nav-inner">
+            <a href="#hero" class="nav-brand" aria-label="Mohamed Emad Home">
+                <span class="brand-dot"></span>
+                <span class="brand-title" dir="ltr">Mohamed Emad</span>
             </a>
 
-            <nav class="desktop-nav">
-                <a href="#hero" class="nav-pill-link active">الرئيسية</a>
-                <a href="#work" class="nav-pill-link">المشاريع</a>
+            <nav class="nav-links" aria-label="التنقل الرئيسي">
+                <a href="#hero" class="nav-link active">نظرة عامة</a>
+                <a href="#highlights" class="nav-link">القدرات</a>
+                <a href="#grading" class="nav-link">تدرج الألوان</a>
+                <a href="#craft" class="nav-link">التخصصات</a>
+                <a href="#work" class="nav-link">معرض الأعمال</a>
             </nav>
 
-            <div class="header-actions">
-                <a href="#contact" class="pill-cta-btn magnetic">
-                    <span>تواصل معي</span>
-                    <span class="pill-dot"></span>
-                </a>
-                <button class="menu-toggle" aria-label="القائمة">
-                    <span class="bar bar-1"></span>
-                    <span class="bar bar-2"></span>
+            <div class="nav-actions">
+                <a href="#contact" class="nav-cta-pill">ابدأ مشروعك</a>
+                <button class="nav-menu-btn" id="nav-menu-btn" aria-label="فتح القائمة" aria-expanded="false">
+                    <span></span>
+                    <span></span>
                 </button>
+            </div>
+        </div>
+
+        <!-- Mobile Slide-Down Glass Drawer -->
+        <div class="mobile-drawer" id="mobile-drawer">
+            <div class="mobile-drawer-links">
+                <a href="#hero" class="mobile-link">نظرة عامة</a>
+                <a href="#highlights" class="mobile-link">القدرات والمميزات</a>
+                <a href="#grading" class="mobile-link">مختبر الألوان</a>
+                <a href="#craft" class="mobile-link">التخصصات</a>
+                <a href="#work" class="mobile-link">معرض الأعمال</a>
+                <a href="#contact" class="mobile-link mobile-link-cta">ابدأ مشروعك الآن</a>
             </div>
         </div>
     </header>
 
-    <!-- Mobile Navigation Overlay -->
-    <div class="mobile-nav-overlay" id="mobile-nav">
-        <div class="mobile-nav-inner">
-            <span class="mobile-nav-label">NAVIGATION</span>
-            <a href="#hero" class="mobile-nav-link">الرئيسية <span class="arrow">↗</span></a>
-            <a href="#work" class="mobile-nav-link">معرض الأعمال <span class="arrow">↗</span></a>
-            <a href="#contact" class="mobile-nav-link contact-pill-mobile">تواصل معي الآن <span class="arrow">↗</span></a>
-        </div>
-    </div>
-
-    <main class="main-canvas">
-        <!-- ==================== HERO SECTION (DENNIS SNELLENBERG FULL-BLEED) ==================== -->
+    <main>
+        <!-- ==================== 1. APPLE KEYNOTE HERO ==================== -->
         <section id="hero" class="hero-section">
-            <div class="hero-top-meta">
-                <!-- Location Pill Badge -->
-                <div class="location-pill-badge magnetic">
-                    <div class="location-text">
-                        <span>Located</span>
-                        <span>in Egypt</span>
-                    </div>
-                    <div class="globe-icon-wrap">
-                        <svg class="globe-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <line x1="2" y1="12" x2="22" y2="12"></line>
-                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-                        </svg>
-                    </div>
+            <div class="hero-ambient-glow" aria-hidden="true"></div>
+
+            <div class="container hero-header reveal-up is-visible">
+                <div class="hero-eyebrow">
+                    <span class="status-pulse"></span>
+                    <span dir="ltr">Mohamed Emad · Pro Studio</span>
                 </div>
 
-                <!-- Editorial Arrow & Subtitle -->
-                <div class="hero-editorial-desc">
-                    <span class="arrow-indicator">↘</span>
-                    <p class="hero-role-title">
-                        Freelance Video Editor & Content Specialist<br>
-                        <span class="arabic-sub">صناعة ومونتاج سينمائي احترافي · CapCut Pro Specialist</span>
-                    </p>
-                </div>
-            </div>
+                <h1 class="hero-headline">
+                    مونتاج سينمائي.<br>
+                    <span class="headline-titanium">يخطف الانتباه من الثانية الأولى.</span>
+                </h1>
 
-            <!-- Full-Bleed Portrait Centerpiece -->
-            <div class="hero-portrait-stage">
-                <div class="portrait-wrapper">
-                    <img src="assets/mohamed.png" alt="Mohamed Emad Portrait" class="user-hero-img">
-                    <div class="portrait-canvas-vignette"></div>
-                </div>
+                <p class="hero-subheadline">
+                    نحوّل لقطاتك العادية إلى فيديوهات إعلانية وريلز عالية التفاعل والانتشار — بدقة تصحيح الألوان، إيقاع المونتاج السريع، والهندسة الصوتية المتكاملة.
+                </p>
 
-                <!-- Floating Editorial Badges -->
-                <div class="floating-pills-row">
-                    <div class="editorial-chip magnetic">
-                        <span class="chip-accent">04+</span>
-                        <span>Years Experience</span>
-                    </div>
-                    <div class="editorial-chip magnetic">
-                        <span>CapCut Pro & Premiere Pro</span>
-                    </div>
-                    <div class="editorial-chip magnetic">
-                        <span>High Retention Reels</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Signature Giant Display Bleed Headline -->
-            <div class="hero-display-bleed-container" dir="ltr">
-                <h1 class="hero-display-bleed" data-text="MOHAMED EMAD">MOHAMED EMAD</h1>
-            </div>
-
-            <!-- Bottom Hero Actions Row -->
-            <div class="hero-bottom-bar">
-                <div class="hero-bio-short">
-                    <p>نحوّل لقطاتك العادية إلى فيديوهات سينمائية عالية التفاعل والانتشار مع كابشنز ديناميكية، تصحيح ألوان دقيق وهندسة صوتية متكاملة.</p>
-                </div>
-                <div class="hero-actions-pills">
-                    <a href="#contact" class="pill-btn electric-pill magnetic">
+                <div class="hero-ctas">
+                    <button type="button" id="hero-start-btn" class="btn-apple-primary">
                         <span>ابدأ مشروعك الآن</span>
-                        <span class="arrow-indicator-btn">↗</span>
+                    </button>
+                    <a href="#work" class="btn-apple-link">
+                        <span>استعرض الأعمال</span>
+                        <i class="fa-solid fa-chevron-left"></i>
                     </a>
-                    <a href="#work" class="pill-btn inset-pill magnetic">
-                        <span>مشاهدة الأعمال</span>
-                        <span class="arrow-icon">↙</span>
-                    </a>
                 </div>
             </div>
-        </section>
 
-        <!-- ==================== STATS TICKER STRIP ==================== -->
-        <section class="stats-strip">
-            <div class="ticker">
-                <span class="ticker-item">CINEMATIC VIDEO EDITING</span>
-                <span class="ticker-dot">✦</span>
-                <span class="ticker-item">CAPCUT PRO MASTERING</span>
-                <span class="ticker-dot">✦</span>
-                <span class="ticker-item">DYNAMIC MOTION CAPTIONS</span>
-                <span class="ticker-dot">✦</span>
-                <span class="ticker-item">COLOR GRADING</span>
-                <span class="ticker-dot">✦</span>
-                <span class="ticker-item">HIGH RETENTION REELS & SHORTS</span>
-                <span class="ticker-dot">✦</span>
-                <span class="ticker-item">AUDIO ENGINEERING & MASTERING</span>
-                <span class="ticker-dot">✦</span>
-                <span class="ticker-item">ADOBE PREMIERE PRO & AFTER EFFECTS</span>
-                <span class="ticker-dot">✦</span>
-            </div>
-        </section>
-
-        <!-- ==================== KEY FACTS / EDITORIAL PHILOSOPHY ==================== -->
-        <section class="key-facts-section">
-            <div class="content-container">
-                <div class="section-headline-block">
-                    <span class="section-num">01 / PHILOSOPHY</span>
-                    <h2 class="section-headline">EDITORIAL MASTERY & VISION</h2>
-                    <p class="section-desc">المونتاج ليس مجرد قص ودمج للقطات، بل لغة بصرية تحريرية تزرع الإحساس وتحبس انتباه المشاهد من الثانية الأولى حتى النهاية.</p>
-                </div>
-
-                <div class="facts-grid">
-                    <div class="graphite-card">
-                        <span class="card-mono-idx">01</span>
-                        <h3>الخبرة الإبداعية والمونتاج السينمائي</h3>
-                        <p>مونتاج احترافي بلمسة فنية، كابشنز تفاعلية، تصحيح ألوان ومؤثرات بصريّة مدروسة لزيادة معدل المشاهدة (Retention Rate).</p>
+            <!-- Apple Pro Display Showcase Stage (Scroll-Reactive) -->
+            <div class="container hero-stage-wrap reveal-up is-visible" style="--delay: 0.12s;">
+                <div class="studio-display-frame" id="studio-display-frame">
+                    <div class="studio-topbar" dir="ltr">
+                        <div class="window-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <div class="studio-file-pill">
+                            <i class="fa-solid fa-film"></i>
+                            <span>ME_Cinema_Master_4K60.prproj</span>
+                        </div>
+                        <div class="studio-live-badge">
+                            <span>PRO RES 422</span>
+                        </div>
                     </div>
-                    <div class="graphite-card">
-                        <span class="card-mono-idx">02</span>
-                        <h3>سرعة فائقة ودقة متناهية</h3>
-                        <p>تسليم الفيديوهات في أسرع وقت مع المحافظة على أعلى معايير الجودة والتناغم الإيقاعي لكل منصة.</p>
-                    </div>
-                    <div class="graphite-card">
-                        <span class="card-mono-idx">03</span>
-                        <h3>الأدوات الاحترافية المتكاملة</h3>
-                        <p>إتقان عميق لبرامج CapCut Pro, Adobe Premiere Pro, After Effects, و DaVinci Resolve لضمان أفضل مخرجات ممكنة.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
 
+                    <div class="studio-grid">
+                        <!-- Creator Portrait Card -->
+                        <div class="creator-card">
+                            <img src="assets/mohamed.png" alt="محمد عماد - مونتير فيديو محترف" class="creator-photo">
+                            <div class="creator-scrim"></div>
+                            <div class="creator-overlay-info">
+                                <span class="creator-badge" dir="ltr">Egypt · Worldwide Remote</span>
+                                <h3>محمد عماد</h3>
+                                <p dir="ltr">Cinematic Video Editor &amp; CapCut Pro Specialist</p>
+                            </div>
+                        </div>
 
-        <!-- ==================== SELECTED WORKS SECTION ==================== -->
-        <section id="work" class="work-section">
-            <div class="content-container">
-                <div class="section-headline-block">
-                    <span class="section-num">02 / PORTFOLIO</span>
-                    <h2 class="section-headline">SELECTED WORKS</h2>
-                    <p class="section-desc">مشاريع وفيديوهات صنعت خصيصاً لتحقيق أعلى نسب المشاهدة والتفاعل.</p>
-                </div>
-
-                <!-- Category Filters (Pills) -->
-                <div class="filter-pills-row">
-                    <button class="filter-btn active" data-filter="all">الكل (All)</button>
-                    <button class="filter-btn" data-filter="capcut-ai">CapCut Pro</button>
-                    <button class="filter-btn" data-filter="restaurants">مطاعم</button>
-                    <button class="filter-btn" data-filter="clinics">عيادات طبية</button>
-                    <button class="filter-btn" data-filter="cafes">كافيهات</button>
-                </div>
-
-                <div class="work-grid" id="dynamic-work-grid">
-                    <!-- Project 1 -->
-                    <div class="work-card large" data-category="restaurants">
-                        <div class="card-inner">
-                            <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&q=80&w=1200" alt="Restaurant Video" class="project-img">
-                            <div class="card-overlay">
-                                <div class="card-meta">
-                                    <span class="category-tag">مطاعم · Restaurants</span>
-                                    <h4 class="project-title">إعلان مطعم مأكولات بحرية سينمائي</h4>
+                        <!-- Live Pro Spec & NLE Timeline Panel -->
+                        <div class="studio-specs-panel">
+                            <div class="panel-header-row">
+                                <div>
+                                    <span class="panel-kicker" dir="ltr">CREATIVE ENGINE</span>
+                                    <h2 class="panel-title">منصة صناعة المحتوى الفيروسي</h2>
                                 </div>
-                                <div class="view-btn">
-                                    <span>PLAY</span>
+                                <span class="fps-chip" dir="ltr">4K · 60fps</span>
+                            </div>
+
+                            <div class="metrics-trio">
+                                <div class="metric-tile">
+                                    <span class="metric-num" dir="ltr">+04</span>
+                                    <span class="metric-label">سنوات خبرة احترافية</span>
+                                </div>
+                                <div class="metric-tile">
+                                    <span class="metric-num" dir="ltr">94%</span>
+                                    <span class="metric-label">معدل الاحتفاظ بالمشاهد</span>
+                                </div>
+                                <div class="metric-tile">
+                                    <span class="metric-num" dir="ltr">24h</span>
+                                    <span class="metric-label">سرعة تسليم قياسية</span>
                                 </div>
                             </div>
+
+                            <!-- Simulated Pro NLE Timeline with Playhead Scrubber -->
+                            <div class="nle-timeline-box" dir="ltr">
+                                <div class="timeline-playhead" id="timeline-playhead" aria-hidden="true"></div>
+                                <div class="timeline-ruler">
+                                    <span>00:00</span>
+                                    <span>00:03 Hook</span>
+                                    <span>00:15 Body</span>
+                                    <span>00:30 CTA</span>
+                                </div>
+                                <div class="timeline-tracks">
+                                    <div class="track-row">
+                                        <span class="track-tag v1">V1</span>
+                                        <div class="track-clips">
+                                            <div class="clip clip-hook" style="width: 24%;">Visual Hook</div>
+                                            <div class="clip clip-main" style="width: 48%;">B-Roll + Speed Ramp</div>
+                                            <div class="clip clip-cta" style="width: 24%;">End Card</div>
+                                        </div>
+                                    </div>
+                                    <div class="track-row">
+                                        <span class="track-tag fx">FX</span>
+                                        <div class="track-clips">
+                                            <div class="clip clip-lut" style="width: 62%;">Cinema LUT + Halation</div>
+                                            <div class="clip clip-cap" style="width: 35%;">Dynamic Captions</div>
+                                        </div>
+                                    </div>
+                                    <div class="track-row">
+                                        <span class="track-tag a1">A1</span>
+                                        <div class="track-clips">
+                                            <div class="clip clip-sfx" style="width: 97%;">
+                                                <span>SFX Whoosh &amp; Master (-14 LUFS)</span>
+                                                <div class="waveform-bars" aria-hidden="true">
+                                                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. APPLE "GET TO KNOW" FEATURE CAROUSEL ==================== -->
+        <section id="highlights" class="carousel-section">
+            <div class="container">
+                <div class="carousel-header reveal-up">
+                    <div class="section-intro">
+                        <span class="section-eyebrow">تعرّف على التفاصيل</span>
+                        <h2 class="section-heading">لماذا يصنع هذا الأسلوب الفارق.</h2>
+                    </div>
+
+                    <div class="carousel-controls" aria-label="التحكم في البطاقات">
+                        <button type="button" class="carousel-arrow" id="carousel-prev" aria-label="السابق">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                        <button type="button" class="carousel-arrow" id="carousel-next" aria-label="التالي">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-track-wrap">
+                <div class="carousel-track" id="feature-carousel">
+                    <!-- Feature Card 1 -->
+                    <article class="feature-story-card" data-story="hook">
+                        <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&q=80&w=1000" alt="هندسة الثواني الأولى" loading="lazy">
+                        <div class="story-scrim"></div>
+                        <div class="story-top">
+                            <span class="story-kicker" dir="ltr">01 · RETENTION</span>
+                            <h3 class="story-title">أول 3 ثوانٍ<br>تحسم الانتشار.</h3>
+                        </div>
+                        <button type="button" class="story-plus-btn" aria-label="تفاصيل هندسة الثواني الأولى">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </article>
+
+                    <!-- Feature Card 2 -->
+                    <article class="feature-story-card" data-story="color">
+                        <img src="https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&q=80&w=1000" alt="تصحيح الألوان السينمائي" loading="lazy">
+                        <div class="story-scrim"></div>
+                        <div class="story-top">
+                            <span class="story-kicker" dir="ltr">02 · COLOR GRADING</span>
+                            <h3 class="story-title">هوية لونية<br>تليق بعلامتك.</h3>
+                        </div>
+                        <button type="button" class="story-plus-btn" aria-label="تفاصيل تصحيح الألوان">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </article>
+
+                    <!-- Feature Card 3 -->
+                    <article class="feature-story-card" data-story="pacing">
+                        <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&q=80&w=1000" alt="إيقاع المونتاج السريع" loading="lazy">
+                        <div class="story-scrim"></div>
+                        <div class="story-top">
+                            <span class="story-kicker" dir="ltr">03 · SPEED RAMPS</span>
+                            <h3 class="story-title">إيقاع سلس<br>بلا ملل لحظة.</h3>
+                        </div>
+                        <button type="button" class="story-plus-btn" aria-label="تفاصيل إيقاع المونتاج">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </article>
+
+                    <!-- Feature Card 4 -->
+                    <article class="feature-story-card" data-story="sound">
+                        <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&q=80&w=1000" alt="الهندسة الصوتية والمؤثرات" loading="lazy">
+                        <div class="story-scrim"></div>
+                        <div class="story-top">
+                            <span class="story-kicker" dir="ltr">04 · SPATIAL AUDIO</span>
+                            <h3 class="story-title">مؤثرات صوتية<br>تُسمع وتُحسّ.</h3>
+                        </div>
+                        <button type="button" class="story-plus-btn" aria-label="تفاصيل الهندسة الصوتية">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </article>
+
+                    <!-- Feature Card 5 -->
+                    <article class="feature-story-card" data-story="delivery">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1000" alt="جاهزية المنصات" loading="lazy">
+                        <div class="story-scrim"></div>
+                        <div class="story-top">
+                            <span class="story-kicker" dir="ltr">05 · PLATFORM READY</span>
+                            <h3 class="story-title">تصدير مثالي<br>لـ Reels و TikTok.</h3>
+                        </div>
+                        <button type="button" class="story-plus-btn" aria-label="تفاصيل التصدير والمنصات">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. INTERACTIVE COLOR GRADING LAB (APPLE CLOSER LOOK) ==================== -->
+        <section id="grading" class="grading-section">
+            <div class="container">
+                <div class="section-intro centered reveal-up">
+                    <span class="section-eyebrow">مختبر الألوان والمعالجة</span>
+                    <h2 class="section-heading">شاهد الفرق بنفسك.<br><span class="text-muted">اسحب للمقارنة بين الخام والماستر النهائي.</span></h2>
+                </div>
+
+                <div class="grading-lab-shell reveal-up">
+                    <div class="grading-monitor" id="grading-monitor">
+                        <!-- Graded (After) Layer -->
+                        <div class="grade-layer grade-after" id="grade-after-layer">
+                            <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&q=85&w=1400" alt="اللقطة بعد تصحيح الألوان">
+                            <span class="grade-tag after-tag" id="after-lut-label" dir="ltr">PRO GRADE · WARM CINEMA</span>
+                        </div>
+
+                        <!-- Raw Log (Before) Layer Clipped -->
+                        <div class="grade-layer grade-before" id="grade-before-layer">
+                            <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&q=85&w=1400" alt="اللقطة الخام قبل التعديل">
+                            <span class="grade-tag before-tag" dir="ltr">RAW LOG · ORIGINAL</span>
+                        </div>
+
+                        <!-- Draggable Divider Handle -->
+                        <div class="grade-divider" id="grade-divider" role="slider" tabindex="0" aria-label="شريط مقارنة الألوان" aria-valuemin="5" aria-valuemax="95" aria-valuenow="52">
+                            <div class="grade-handle">
+                                <i class="fa-solid fa-arrows-left-right"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Apple Floating LUT Style Selector -->
+                    <div class="lut-selector-bar" role="group" aria-label="اختر نمط الألوان">
+                        <button type="button" class="lut-pill active" data-lut="warm">
+                            <span class="lut-dot warm"></span>
+                            <span>Warm Cinema</span>
+                        </button>
+                        <button type="button" class="lut-pill" data-lut="teal">
+                            <span class="lut-dot teal"></span>
+                            <span>Moody Teal</span>
+                        </button>
+                        <button type="button" class="lut-pill" data-lut="commercial">
+                            <span class="lut-dot crisp"></span>
+                            <span>Crisp Commercial</span>
+                        </button>
+                        <button type="button" class="lut-pill" data-lut="noir">
+                            <span class="lut-dot noir"></span>
+                            <span>Film Noir</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. APPLE BENTO ARCHITECTURE ==================== -->
+        <section id="bento" class="bento-section">
+            <div class="container">
+                <div class="section-intro reveal-up">
+                    <span class="section-eyebrow">القدرات الأساسية</span>
+                    <h2 class="section-heading">مصمم لرفع التفاعل.<br><span class="text-muted">مبني بأدق تفاصيل الصورة والصوت.</span></h2>
+                </div>
+
+                <div class="bento-grid">
+                    <!-- Bento 1: Retention Architecture -->
+                    <article class="bento-card span-7 reveal-up">
+                        <div class="bento-content">
+                            <span class="bento-tag" dir="ltr">01 · RETENTION ARCHITECTURE</span>
+                            <h3>ثلاث ثوانٍ كافية لحبس الأنفاس</h3>
+                            <p>بناء هوك بصري وصوتي مدروس في بداية كل فيديو لمنع التمرير وضمان بقاء المشاهد حتى اللحظة الأخيرة، مع كابشنز متحركة متناغمة مع الإيقاع.</p>
+                        </div>
+                        <div class="bento-visual hook-visual" aria-hidden="true">
+                            <div class="retention-curve">
+                                <div class="curve-badge">
+                                    <i class="fa-solid fa-bolt"></i>
+                                    <span>ثبات المشاهدة (Retention)</span>
+                                </div>
+                                <svg viewBox="0 0 360 90" fill="none" class="curve-svg">
+                                    <defs>
+                                        <linearGradient id="appleBlueGrad" x1="0" y1="0" x2="360" y2="0">
+                                            <stop offset="0%" stop-color="#2997ff"/>
+                                            <stop offset="100%" stop-color="#64d2ff"/>
+                                        </linearGradient>
+                                        <linearGradient id="appleFillGrad" x1="0" y1="0" x2="0" y2="90">
+                                            <stop offset="0%" stop-color="rgba(41,151,255,0.28)"/>
+                                            <stop offset="100%" stop-color="rgba(41,151,255,0)"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <path d="M0 15 C 60 15, 110 24, 180 28 C 250 32, 300 22, 360 20 L 360 90 L 0 90 Z" fill="url(#appleFillGrad)"/>
+                                    <path d="M0 15 C 60 15, 110 24, 180 28 C 250 32, 300 22, 360 20" stroke="url(#appleBlueGrad)" stroke-width="3" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Bento 2: Precision & Speed -->
+                    <article class="bento-card span-5 bento-center-stat reveal-up" style="--delay: 0.08s;">
+                        <span class="bento-tag" dir="ltr">02 · PRECISION &amp; SPEED</span>
+                        <div class="giant-stat" dir="ltr">04+</div>
+                        <h3>سنوات من الإخراج والمونتاج</h3>
+                        <p>التزام صارم بمواعيد التسليم دون أي تنازل عن جودة الإطارات أو سلاسة الانتقالات.</p>
+                    </article>
+
+                    <!-- Bento 3: Pro Toolchain -->
+                    <article class="bento-card span-5 reveal-up">
+                        <div class="bento-content">
+                            <span class="bento-tag" dir="ltr">03 · PRO TOOLCHAIN</span>
+                            <h3>أقوى ترسانة برامج احترافية</h3>
+                            <p>دمج مرن بين سرعة CapCut Pro وقوة حزمة Adobe و DaVinci Resolve.</p>
+                        </div>
+                        <div class="tools-stack-grid" dir="ltr">
+                            <div class="tool-badge">
+                                <span class="tool-icon capcut">CC</span>
+                                <span>CapCut Pro</span>
+                            </div>
+                            <div class="tool-badge">
+                                <span class="tool-icon premiere">Pr</span>
+                                <span>Premiere Pro</span>
+                            </div>
+                            <div class="tool-badge">
+                                <span class="tool-icon ae">Ae</span>
+                                <span>After Effects</span>
+                            </div>
+                            <div class="tool-badge">
+                                <span class="tool-icon resolve">Dr</span>
+                                <span>DaVinci</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Bento 4: Workflow & Delivery -->
+                    <article class="bento-card span-7 reveal-up" style="--delay: 0.08s;">
+                        <div class="bento-content">
+                            <span class="bento-tag" dir="ltr">04 · WORKFLOW &amp; MASTERING</span>
+                            <h3>جودة بث عالية وتسليم جاهز للنشر</h3>
+                            <p>ضبط أبعاد الفيديو (9:16 للريلز، 16:9 لليوتيوب)، موازنة الصوت عند -14 LUFS، وتوفير نسخ جاهزة بأعلى Bitrate تحافظ على النقاء بعد الضغط.</p>
+                        </div>
+                        <div class="specs-pills-row" dir="ltr">
+                            <span class="spec-chip"><i class="fa-solid fa-film"></i> 4K 60fps</span>
+                            <span class="spec-chip"><i class="fa-solid fa-volume-high"></i> -14 LUFS</span>
+                            <span class="spec-chip"><i class="fa-solid fa-mobile-screen"></i> 9:16 &amp; 16:9</span>
+                            <span class="spec-chip"><i class="fa-solid fa-clock"></i> 24h Express</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. INTERACTIVE SPECIALTIES SWITCHER ==================== -->
+        <section id="craft" class="craft-section">
+            <div class="container">
+                <div class="section-intro centered reveal-up">
+                    <span class="section-eyebrow">تخصصاتنا الإنتاجية</span>
+                    <h2 class="section-heading">حلول مصممة لكل مجال.</h2>
+                    <p class="section-sub">اختر مجالك لتتعرف على أسلوب المونتاج والإخراج الأنسب لجمهورك.</p>
+                </div>
+
+                <!-- Apple Segmented Tabs -->
+                <div class="craft-tabs-wrap reveal-up">
+                    <div class="craft-tabs" role="tablist" aria-label="تخصصات المونتاج">
+                        <button type="button" class="craft-tab active" role="tab" aria-selected="true" data-craft="restaurants">المطاعم والكافيهات</button>
+                        <button type="button" class="craft-tab" role="tab" aria-selected="false" data-craft="clinics">العيادات الطبية</button>
+                        <button type="button" class="craft-tab" role="tab" aria-selected="false" data-craft="capcut-ai">صناع المحتوى و CapCut Pro</button>
+                    </div>
+                </div>
+
+                <!-- Dynamic Detail Card -->
+                <div class="craft-showcase-card reveal-up" id="craft-showcase-card">
+                    <div class="craft-text-col">
+                        <span class="craft-badge" id="craft-badge" dir="ltr">RESTAURANTS &amp; CAFES</span>
+                        <h3 id="craft-title">إبراز الشهية والتفاصيل بأسلوب سينمائي</h3>
+                        <p id="craft-desc">لقطات مقربة سريعة الإيقاع (Speed Ramps)، مؤثرات صوتية حقيقية للطهي والصب، وتصحيح ألوان دافئ يجعل المشاهد يشعر بمذاق المنتج قبل زيارتك.</p>
+                        <ul class="craft-features" id="craft-features">
+                            <li><i class="fa-solid fa-check"></i> مؤثرات صوتية (ASMR &amp; Foley) تعزز الإحساس بالمنتج</li>
+                            <li><i class="fa-solid fa-check"></i> انتقالات إيقاعية متوافقة مع ترندات Reels و TikTok</li>
+                            <li><i class="fa-solid fa-check"></i> تصحيح ألوان يبرز نضارة المكونات وفخامة المكان</li>
+                        </ul>
+                        <a href="#work" class="btn-apple-link craft-filter-jump" id="craft-jump-btn" data-jump-filter="restaurants">
+                            <span>شاهد مشاريع هذا المجال</span>
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </a>
+                    </div>
+                    <div class="craft-media-col">
+                        <img id="craft-image" src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&q=80&w=1200" alt="نموذج إخراج إعلاني">
+                        <div class="craft-media-glow"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. PORTFOLIO / SELECTED WORKS ==================== -->
+        <section id="work" class="work-section">
+            <div class="container">
+                <div class="work-header-row reveal-up">
+                    <div class="section-intro">
+                        <span class="section-eyebrow">معرض الأعمال</span>
+                        <h2 class="section-heading">أعمال مختارة.</h2>
+                    </div>
+
+                    <!-- Apple Segmented Category Filter -->
+                    <div class="filter-pills-row" role="group" aria-label="تصفية الأعمال">
+                        <button type="button" class="filter-btn active" data-filter="all">الكل</button>
+                        <button type="button" class="filter-btn" data-filter="capcut-ai">CapCut Pro</button>
+                        <button type="button" class="filter-btn" data-filter="restaurants">مطاعم</button>
+                        <button type="button" class="filter-btn" data-filter="clinics">عيادات طبية</button>
+                        <button type="button" class="filter-btn" data-filter="cafes">كافيهات</button>
+                    </div>
+                </div>
+
+                <!-- Dynamic & Fallback Portfolio Grid -->
+                <div class="work-grid" id="dynamic-work-grid">
+                    <!-- Project 1 -->
+                    <div class="work-card featured" data-category="restaurants">
+                        <div class="card-media">
+                            <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&q=80&w=1200" alt="إعلان مطعم مأكولات بحرية سينمائي" class="project-img">
+                            <div class="card-scrim"></div>
+                            <div class="play-glass-btn" aria-label="تشغيل الفيديو">
+                                <i class="fa-solid fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="card-info">
+                            <span class="category-tag">مطاعم · Commercial</span>
+                            <h3 class="project-title">إعلان مطعم مأكولات بحرية سينمائي</h3>
                         </div>
                     </div>
 
                     <!-- Project 2 -->
                     <div class="work-card" data-category="clinics">
-                        <div class="card-inner">
-                            <img src="https://images.unsplash.com/photo-1638202993928-7267aad84c31?auto=format&fit=crop&q=80&w=800" alt="Clinic Video" class="project-img">
-                            <div class="card-overlay">
-                                <div class="card-meta">
-                                    <span class="category-tag">عيادات طبية · Clinics</span>
-                                    <h4 class="project-title">فيديو تعريفي لعيادة أسنان</h4>
-                                </div>
-                                <div class="view-btn">
-                                    <span>PLAY</span>
-                                </div>
+                        <div class="card-media">
+                            <img src="https://images.unsplash.com/photo-1638202993928-7267aad84c31?auto=format&fit=crop&q=80&w=800" alt="فيديو تعريفي لعيادة أسنان" class="project-img">
+                            <div class="card-scrim"></div>
+                            <div class="play-glass-btn" aria-label="تشغيل الفيديو">
+                                <i class="fa-solid fa-play"></i>
                             </div>
+                        </div>
+                        <div class="card-info">
+                            <span class="category-tag">عيادات طبية · Medical</span>
+                            <h3 class="project-title">فيديو تعريفي لعيادة أسنان</h3>
                         </div>
                     </div>
 
                     <!-- Project 3 -->
                     <div class="work-card" data-category="cafes">
-                        <div class="card-inner">
-                            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=80&w=800" alt="Cafe Video" class="project-img">
-                            <div class="card-overlay">
-                                <div class="card-meta">
-                                    <span class="category-tag">كافيهات · Cafes</span>
-                                    <h4 class="project-title">تغطية افتتاح كافيه فخم</h4>
-                                </div>
-                                <div class="view-btn">
-                                    <span>PLAY</span>
-                                </div>
+                        <div class="card-media">
+                            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=80&w=800" alt="تغطية افتتاح كافيه فخم" class="project-img">
+                            <div class="card-scrim"></div>
+                            <div class="play-glass-btn" aria-label="تشغيل الفيديو">
+                                <i class="fa-solid fa-play"></i>
                             </div>
+                        </div>
+                        <div class="card-info">
+                            <span class="category-tag">كافيهات · Lifestyle</span>
+                            <h3 class="project-title">تغطية افتتاح كافيه فخم</h3>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== CONTACT SECTION (EDITORIAL MONOLITH) ==================== -->
+        <!-- ==================== 7. FINAL KEYNOTE CTA ==================== -->
         <section id="contact" class="contact-section">
-            <div class="content-container">
-                <div class="contact-editorial-card">
-                    <span class="section-num">03 / GET IN TOUCH</span>
-                    <h2 class="contact-big-headline">LET'S WORK<br>TOGETHER</h2>
+            <div class="container">
+                <div class="contact-apple-banner reveal-up">
+                    <span class="section-eyebrow">ابدأ الآن</span>
+                    <h2 class="contact-headline">مشروعك القادم يستحق<br>إخراجاً بمستوى عالمي.</h2>
                     <p class="contact-desc">
-                        مشروعك القادم ليس مجرد فيديو، بل قصة وبصمة تدوم. تواصل معي مباشرة لنبدأ العمل على فكرتك ونحولها لتحفة بصرية.
+                        تواصل معي مباشرة لمناقشة فكرة الفيديو أو الحملة القادمة، ولنحوّلها إلى محتوى بصري يصنع الفارق.
                     </p>
 
-                    <div class="contact-actions-wrap">
-                        <a href="javascript:void(0)" id="start-now-btn" class="pill-btn electric-pill large-pill magnetic">
-                            <span>ابدأ مشروعك الآن</span>
-                            <span class="arrow-indicator-btn">↗</span>
-                        </a>
+                    <div class="contact-cta-row">
+                        <button type="button" id="start-now-btn" class="btn-apple-primary btn-large">
+                            <span>تواصل مع محمد عماد</span>
+                        </button>
+                    </div>
 
-                        <div class="social-pills-row">
-                            <a href="https://wa.me/201001376298" class="social-inset-pill" target="_blank">
-                                <i class="fa-brands fa-whatsapp"></i> WhatsApp
-                            </a>
-                            <a href="https://m.me/312806755752815" class="social-inset-pill" target="_blank">
-                                <i class="fa-brands fa-facebook-f"></i> Messenger
-                            </a>
-                            <a href="https://www.tiktok.com/@mohamed_emad1010" class="social-inset-pill" target="_blank">
-                                <i class="fa-brands fa-tiktok"></i> TikTok
-                            </a>
-                            <a href="https://www.instagram.com/mohamed_bn_garooda?igsh=aWRzdHg0ZDMzZW5r" class="social-inset-pill" target="_blank">
-                                <i class="fa-brands fa-instagram"></i> Instagram
-                            </a>
-                        </div>
+                    <div class="social-pills-row">
+                        <a href="https://wa.me/201001376298" class="social-glass-pill" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-whatsapp"></i>
+                            <span>واتساب</span>
+                        </a>
+                        <a href="https://m.me/312806755752815" class="social-glass-pill" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-facebook-f"></i>
+                            <span>ماسنجر</span>
+                        </a>
+                        <a href="https://www.tiktok.com/@mohamed_emad1010" class="social-glass-pill" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-tiktok"></i>
+                            <span>تيك توك</span>
+                        </a>
+                        <a href="https://www.instagram.com/mohamed_bn_garooda?igsh=aWRzdHg0ZDMzZW5r" class="social-glass-pill" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-instagram"></i>
+                            <span>إنستغرام</span>
+                        </a>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Dennis Minimalist Footer -->
-    <footer class="editorial-footer">
-        <div class="content-container footer-flex">
-            <div class="footer-left">
-                <span class="footer-copy">© 2026 Mohamed Emad — All Rights Reserved</span>
-                <span class="footer-sub">Editorial Video Design & Direction</span>
+    <!-- ==================== APPLE MINIMAL FOOTER ==================== -->
+    <footer class="apple-footer">
+        <div class="container">
+            <div class="footer-top-note">
+                <span class="footer-status">
+                    <span class="status-pulse"></span>
+                    متاح لاستلام مشاريع المونتاج والإعلانات الجديدة
+                </span>
+                <span class="footer-location" dir="ltr">Cairo, Egypt · Worldwide Remote</span>
             </div>
-            <div class="footer-right">
-                <span class="footer-status"><span class="status-dot"></span> Available for new projects</span>
+
+            <div class="footer-divider"></div>
+
+            <div class="footer-bottom">
+                <p class="footer-copy" dir="ltr">© 2026 Mohamed Emad. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#hero">الرئيسية</a>
+                    <a href="#highlights">القدرات</a>
+                    <a href="#grading">تدرج الألوان</a>
+                    <a href="#work">الأعمال</a>
+                    <a href="#contact">التواصل</a>
+                </div>
             </div>
         </div>
     </footer>
 
+    <!-- ==================== APPLE FEATURE DETAIL SHEET MODAL ==================== -->
+    <div id="story-modal" class="social-modal-overlay" aria-hidden="true">
+        <div class="social-modal-card story-modal-card" role="dialog" aria-modal="true" aria-labelledby="story-modal-title">
+            <button type="button" class="social-modal-close" id="story-modal-close" aria-label="إغلاق">&times;</button>
+            <span class="modal-eyebrow" id="story-modal-kicker" dir="ltr">TECH SPEC</span>
+            <h3 class="social-modal-title" id="story-modal-title">عنوان الميزة</h3>
+            <p class="social-modal-subtitle" id="story-modal-desc">وصف تفصيلي</p>
+            <ul class="story-modal-list" id="story-modal-list"></ul>
+        </div>
+    </div>
 
-
-    <!-- Social Contact Modal -->
-    <div id="social-modal" class="social-modal-overlay">
-        <div class="social-modal-card">
-            <button class="social-modal-close" id="social-modal-close" aria-label="إغلاق">&times;</button>
-            <h3 class="social-modal-title">تواصل مع محمد عماد</h3>
+    <!-- ==================== SOCIAL CONTACT MODAL ==================== -->
+    <div id="social-modal" class="social-modal-overlay" aria-hidden="true">
+        <div class="social-modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button type="button" class="social-modal-close" id="social-modal-close" aria-label="إغلاق">&times;</button>
+            <span class="modal-eyebrow" dir="ltr">DIRECT CONTACT</span>
+            <h3 class="social-modal-title" id="modal-title">تواصل مع محمد عماد</h3>
             <p class="social-modal-subtitle">اختر قناتك المفضلة لبدء التنسيق المباشر</p>
             <div class="social-modal-icons">
-                <a href="https://wa.me/201001376298" target="_blank" class="smi-link whatsapp" id="smi-whatsapp">
+                <a href="https://wa.me/201001376298" target="_blank" rel="noopener noreferrer" class="smi-link whatsapp">
                     <i class="fa-brands fa-whatsapp"></i>
                     <span>واتساب</span>
                 </a>
-                <a href="https://m.me/312806755752815" target="_blank" class="smi-link facebook" id="smi-facebook">
+                <a href="https://m.me/312806755752815" target="_blank" rel="noopener noreferrer" class="smi-link facebook">
                     <i class="fa-brands fa-facebook-f"></i>
                     <span>فيسبوك</span>
                 </a>
-                <a href="https://www.tiktok.com/@mohamed_emad1010" target="_blank" class="smi-link tiktok" id="smi-tiktok">
+                <a href="https://www.tiktok.com/@mohamed_emad1010" target="_blank" rel="noopener noreferrer" class="smi-link tiktok">
                     <i class="fa-brands fa-tiktok"></i>
                     <span>تيك توك</span>
                 </a>
-                <a href="https://www.instagram.com/mohamed_bn_garooda?igsh=aWRzdHg0ZDMzZW5r" target="_blank" class="smi-link instagram" id="smi-instagram">
+                <a href="https://www.instagram.com/mohamed_bn_garooda?igsh=aWRzdHg0ZDMzZW5r" target="_blank" rel="noopener noreferrer" class="smi-link instagram">
                     <i class="fa-brands fa-instagram"></i>
                     <span>إنستغرام</span>
                 </a>
@@ -338,10 +638,10 @@
         </div>
     </div>
 
-    <!-- Video Lightbox -->
-    <div id="lightbox" class="lightbox">
+    <!-- ==================== VIDEO LIGHTBOX MODAL ==================== -->
+    <div id="lightbox" class="lightbox" aria-hidden="true">
         <div class="lightbox-content">
-            <div class="close-lightbox">&times;</div>
+            <button type="button" class="close-lightbox" aria-label="إغلاق المشغل">&times;</button>
             <div id="video-frame"></div>
         </div>
     </div>
@@ -351,7 +651,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
     <script src="firebase-config.js"></script>
-    
+
     <!-- Main Script -->
     <script src="script.js"></script>
 </body>

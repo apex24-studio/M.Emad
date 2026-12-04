@@ -1,384 +1,575 @@
+/* ==========================================================================
+   APPLE FLAGSHIP SHOWCASE INTERACTIVITY — MOHAMED EMAD
+   ========================================================================== */
 
-// --- Preloader Logic ---
-function hidePreloader() {
-    const preloader = document.querySelector('.preloader');
-    const progress = document.querySelector('.progress');
-    if (!preloader) return;
-    
-    let width = 0;
-    const interval = setInterval(() => {
-        if (width >= 100) {
-            clearInterval(interval);
-            setTimeout(() => {
-                preloader.style.opacity = '0';
-                setTimeout(() => preloader.style.display = 'none', 800);
-            }, 500);
-        } else {
-            width += Math.random() * 20;
-            if (width > 100) width = 100;
-            if (progress) progress.style.width = width + '%';
+document.addEventListener('DOMContentLoaded', () => {
+    // -------------------- 1. SCROLL PROGRESS & NAV SPY --------------------
+    const scrollProgress = document.getElementById('scroll-progress');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('main section[id]');
+    const studioFrame = document.getElementById('studio-display-frame');
+
+    function handleScroll() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        if (scrollProgress && docHeight > 0) {
+            const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+            scrollProgress.style.width = `${pct}%`;
         }
-    }, 100);
-}
 
-if (document.readyState === 'complete') {
-    hidePreloader();
-} else {
-    window.addEventListener('load', hidePreloader);
-}
-
-// --- Hamburger / Mobile Menu ---
-const menuToggle = document.querySelector('.menu-toggle');
-const mobileNav = document.getElementById('mobile-nav');
-const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
-
-if (menuToggle && mobileNav) {
-    menuToggle.addEventListener('click', () => {
-        const isOpen = mobileNav.classList.contains('open');
-        if (isOpen) {
-            mobileNav.classList.remove('open');
-            menuToggle.classList.remove('open');
-            setTimeout(() => { mobileNav.style.display = 'none'; }, 400);
-            document.body.style.overflow = '';
-        } else {
-            mobileNav.style.display = 'flex';
-            requestAnimationFrame(() => mobileNav.classList.add('open'));
-            menuToggle.classList.add('open');
-            document.body.style.overflow = 'hidden';
-        }
-    });
-
-    mobileNavLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            mobileNav.classList.remove('open');
-            menuToggle.classList.remove('open');
-            setTimeout(() => { mobileNav.style.display = 'none'; }, 400);
-            document.body.style.overflow = '';
+        // Scroll-spy active nav link
+        let currentId = 'hero';
+        sections.forEach((sec) => {
+            const top = sec.offsetTop - 130;
+            if (scrollTop >= top) {
+                currentId = sec.id;
+            }
         });
+        navLinks.forEach((link) => {
+            const href = link.getAttribute('href');
+            link.classList.toggle('active', href === `#${currentId}`);
+        });
+
+        // Subtle Apple Keynote scale/depth on hero Pro Display stage
+        if (studioFrame && window.innerWidth > 768) {
+            const clamped = Math.min(scrollTop, 360);
+            const scale = 1 - (clamped / 360) * 0.025;
+            studioFrame.style.transform = `scale(${scale.toFixed(4)})`;
+        } else if (studioFrame) {
+            studioFrame.style.transform = '';
+        }
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+
+    // -------------------- 2. MOBILE NAVIGATION DRAWER --------------------
+    const menuBtn = document.getElementById('nav-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    function toggleDrawer(forceOpen) {
+        if (!menuBtn || !mobileDrawer) return;
+        const shouldOpen = typeof forceOpen === 'boolean'
+            ? forceOpen
+            : !mobileDrawer.classList.contains('open');
+
+        mobileDrawer.classList.toggle('open', shouldOpen);
+        menuBtn.classList.toggle('open', shouldOpen);
+        menuBtn.setAttribute('aria-expanded', String(shouldOpen));
+    }
+
+    if (menuBtn) {
+        menuBtn.addEventListener('click', () => toggleDrawer());
+    }
+
+    mobileLinks.forEach((link) => {
+        link.addEventListener('click', () => toggleDrawer(false));
     });
-}
 
-// --- Advanced Magnetic Cursor (desktop only) ---
-const isTouchDevice = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
-const cursor = document.getElementById('cursor');
-const cursorBlur = document.getElementById('cursor-blur');
+    // -------------------- 3. SCROLL REVEAL OBSERVER --------------------
+    const revealEls = document.querySelectorAll('.reveal-up');
+    if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
 
-let mouseX = 0;
-let mouseY = 0;
-let cursorX = 0;
-let cursorY = 0;
-
-if (cursor && cursorBlur) {
-    if (isTouchDevice) {
-        // Hide cursor completely on touch/mobile devices
-        cursor.style.display = 'none';
-        cursorBlur.style.display = 'none';
+        revealEls.forEach((el) => revealObserver.observe(el));
     } else {
-        document.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-            
-            // Immediate cursor
-            cursor.style.left = mouseX + 'px';
-            cursor.style.top = mouseY + 'px';
-        });
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+    }
 
-        // Smooth blur follower
-        function animateCursor() {
-            let dx = mouseX - cursorX;
-            let dy = mouseY - cursorY;
-            
-            cursorX += dx * 0.1;
-            cursorY += dy * 0.1;
-            
-            cursorBlur.style.left = cursorX + 'px';
-            cursorBlur.style.top = cursorY + 'px';
-            
-            requestAnimationFrame(animateCursor);
+    // -------------------- 4. APPLE FEATURE CAROUSEL & DETAIL SHEET --------------------
+    const carousel = document.getElementById('feature-carousel');
+    const prevBtn = document.getElementById('carousel-prev');
+    const nextBtn = document.getElementById('carousel-next');
+
+    if (carousel) {
+        const step = 350;
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => {
+                // In RTL, scrolling right (towards start) uses positive left value
+                carousel.scrollBy({ left: step, behavior: 'smooth' });
+            });
         }
-        animateCursor();
-    }
-}
-
-// --- Magnetic Elements (desktop only) ---
-if (!isTouchDevice) {
-    const magneticElements = document.querySelectorAll('.magnetic');
-    magneticElements.forEach(el => {
-        el.addEventListener('mousemove', (e) => {
-            const rect = el.getBoundingClientRect();
-            const x = e.clientX - rect.left - rect.width / 2;
-            const y = e.clientY - rect.top - rect.height / 2;
-            
-            el.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
-            if (cursor) cursor.style.transform = 'translate(-50%, -50%) scale(4)';
-        });
-        
-        el.addEventListener('mouseleave', () => {
-            el.style.transform = `translate(0px, 0px)`;
-            if (cursor) cursor.style.transform = 'translate(-50%, -50%) scale(1)';
-        });
-    });
-
-    // --- Interaction Hover Effects (Dennis Snellenberg Cursor Hover) ---
-    const hoverables = document.querySelectorAll('a, button, .work-card, .nav-pill-link, .pill-btn, .niche-chip, .location-pill-badge, .editorial-chip, .filter-btn, .social-inset-pill, .smi-link');
-    hoverables.forEach(item => {
-        item.addEventListener('mouseenter', () => {
-            if (!cursor) return;
-            cursor.style.width = '44px';
-            cursor.style.height = '44px';
-            cursor.style.background = 'rgba(255, 255, 255, 0.12)';
-            cursor.style.backdropFilter = 'blur(4px)';
-            cursor.style.border = '1px solid rgba(255, 255, 255, 0.3)';
-        });
-        item.addEventListener('mouseleave', () => {
-            if (!cursor) return;
-            cursor.style.width = '10px';
-            cursor.style.height = '10px';
-            cursor.style.background = 'white';
-            cursor.style.backdropFilter = 'none';
-            cursor.style.border = 'none';
-        });
-    });
-}
-
-// --- Scroll Text Reveal Animation ---
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-};
-
-const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => {
+                // In RTL, scrolling left (towards next cards) uses negative left value
+                carousel.scrollBy({ left: -step, behavior: 'smooth' });
+            });
         }
+    }
+
+    const storyData = {
+        hook: {
+            kicker: '01 · RETENTION ARCHITECTURE',
+            title: 'هندسة الثواني الثلاث الأولى',
+            desc: 'خوارزميات TikTok و Reels تحكم على الفيديو من أول 3 ثوانٍ. نصمم بداية خاطفة تجمع بين الحركة البصرية والكابشن التفاعلي.',
+            points: [
+                'قص اللقطات الميتة وبدء الفيديو من ذروة الحركة مباشرة',
+                'عناوين ديناميكية متزامنة مع الصوت لجذب القراءة',
+                'انتقالات بصرية مدروسة تمنع المشاهد من التمرير'
+            ]
+        },
+        color: {
+            kicker: '02 · CINEMA COLOR GRADING',
+            title: 'تصحيح الألوان وبناء الهوية البصرية',
+            desc: 'تحويل اللقطات المصورة بالهاتف أو الكاميرا إلى مظهر سينمائي متوازن يعكس فخامة علامتك التجارية.',
+            points: [
+                'موازنة الإضاءة والظلال وحماية درجات البشرة الطبيعية',
+                'تطبيق LUTs مخصصة تناسب طبيعة المطاعم أو العيادات',
+                'ضبط التباين ليظهر الفيديو بوضوح على شاشات الموبايل'
+            ]
+        },
+        pacing: {
+            kicker: '03 · DYNAMIC SPEED RAMPS',
+            title: 'إيقاع مونتاج سريع ومتوازن',
+            desc: 'ربط المشاهد بسلاسة عبر منحنيات السرعة (Speed Ramps) والانتقالات الحركية المتناغمة مع إيقاع الموسيقى.',
+            points: [
+                'تسريع وتبطيء محسوب لإبراز اللحظات الجوهرية في المنتج',
+                'تقطيع إيقاعي متطابق مع نبضات الصوت (Beat Sync)',
+                'إضافة B-Roll داعم يثري القصة دون تشتيت'
+            ]
+        },
+        sound: {
+            kicker: '04 · SPATIAL AUDIO MASTERING',
+            title: 'هندسة صوتية ومؤثرات احترافية',
+            desc: 'الصوت يمثل نصف تجربة المشاهدة. ننظف الضوضاء ونضيف مؤثرات SFX دقيقة تمنح كل حركة ثقلاً وواقعية.',
+            points: [
+                'عزل الضوضاء وتوضيح صوت المتحدث بتقنيات EQ و Compression',
+                'دمج مؤثرات Whoosh و Risers و Foley المناسبة للمشهد',
+                'معايرة الصوت عند -14 LUFS لمنع تشوهه على المنصات'
+            ]
+        },
+        delivery: {
+            kicker: '05 · PLATFORM READY EXPORT',
+            title: 'تصدير مثالي وجاهزية كاملة للنشر',
+            desc: 'نستخرج النسخة النهائية بأعلى وضوح متوافق مع ضغط السوشيال ميديا حتى لا تفقد الجودة عند الرفع.',
+            points: [
+                'تصدير رأسي 9:16 بدقة 4K / 1080p60 للريلز وتيك توك',
+                'نسخ أفقية 16:9 لإعلانات يوتيوب والشاشات الكبيرة',
+                'تسليم سريع خلال 24 ساعة للمشاريع العاجلة'
+            ]
+        }
+    };
+
+    const storyModal = document.getElementById('story-modal');
+    const storyModalClose = document.getElementById('story-modal-close');
+    const storyModalKicker = document.getElementById('story-modal-kicker');
+    const storyModalTitle = document.getElementById('story-modal-title');
+    const storyModalDesc = document.getElementById('story-modal-desc');
+    const storyModalList = document.getElementById('story-modal-list');
+
+    function openStoryModal(key) {
+        const info = storyData[key];
+        if (!info || !storyModal) return;
+        storyModalKicker.textContent = info.kicker;
+        storyModalTitle.textContent = info.title;
+        storyModalDesc.textContent = info.desc;
+        storyModalList.innerHTML = '';
+        info.points.forEach((pt) => {
+            const li = document.createElement('li');
+            const icon = document.createElement('i');
+            icon.className = 'fa-solid fa-check';
+            const span = document.createElement('span');
+            span.textContent = pt;
+            li.appendChild(icon);
+            li.appendChild(span);
+            storyModalList.appendChild(li);
+        });
+        storyModal.classList.add('active');
+        storyModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeStoryModal() {
+        if (!storyModal) return;
+        storyModal.classList.remove('active');
+        storyModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.feature-story-card').forEach((card) => {
+        card.addEventListener('click', () => {
+            openStoryModal(card.getAttribute('data-story'));
+        });
     });
-}, observerOptions);
 
-// Select elements to reveal
-const revealElements = document.querySelectorAll('.hero-title .line, .hero-title .line-gradient, .hero-subtitle, .hero-actions, .work-card, .contact-card');
-revealElements.forEach(el => {
-    el.classList.add('reveal-init');
-    revealObserver.observe(el);
-});
-
-// Add temporary CSS for reveal
-const style = document.createElement('style');
-style.textContent = `
-    .reveal-init {
-        opacity: 0;
-        transform: translateY(40px);
-        transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+    if (storyModalClose) storyModalClose.addEventListener('click', closeStoryModal);
+    if (storyModal) {
+        storyModal.addEventListener('click', (e) => {
+            if (e.target === storyModal) closeStoryModal();
+        });
     }
-    .is-visible {
-        opacity: 1;
-        transform: translateY(0);
+
+    // -------------------- 5. INTERACTIVE COLOR GRADING LAB --------------------
+    const gradingMonitor = document.getElementById('grading-monitor');
+    const gradeBefore = document.getElementById('grade-before-layer');
+    const gradeAfter = document.getElementById('grade-after-layer');
+    const gradeDivider = document.getElementById('grade-divider');
+    const afterLutLabel = document.getElementById('after-lut-label');
+    const lutPills = document.querySelectorAll('.lut-pill');
+
+    let currentSplit = 52;
+    let isDraggingSlider = false;
+
+    function setSliderSplit(pct) {
+        const clamped = Math.min(95, Math.max(5, pct));
+        currentSplit = clamped;
+        if (gradeBefore) {
+            gradeBefore.style.clipPath = `inset(0 ${(100 - clamped).toFixed(2)}% 0 0)`;
+        }
+        if (gradeDivider) {
+            gradeDivider.style.left = `${clamped.toFixed(2)}%`;
+            gradeDivider.setAttribute('aria-valuenow', String(Math.round(clamped)));
+        }
     }
-    .hero-title .line:nth-child(2) { transition-delay: 0.2s; }
-    .hero-title .line:nth-child(3) { transition-delay: 0.4s; }
-`;
-document.head.appendChild(style);
 
-// --- Ticker Clone for infinite effect ---
-const ticker = document.querySelector('.ticker');
-if (ticker) {
-    const clone = ticker.cloneNode(true);
-    ticker.parentElement.appendChild(clone);
-}
+    function updateSplitFromClientX(clientX) {
+        if (!gradingMonitor) return;
+        const rect = gradingMonitor.getBoundingClientRect();
+        if (rect.width <= 0) return;
+        const pct = ((clientX - rect.left) / rect.width) * 100;
+        setSliderSplit(pct);
+    }
 
-// --- Lightbox / Video Modal ---
-const workCards = document.querySelectorAll('.work-card');
-const lightbox = document.getElementById('lightbox');
-const videoFrame = document.getElementById('video-frame');
-const closeLightbox = document.querySelector('.close-lightbox');
+    if (gradingMonitor && gradeDivider) {
+        setSliderSplit(currentSplit);
 
-workCards.forEach(card => {
-    card.addEventListener('click', () => {
-        lightbox.style.display = 'flex';
-        videoFrame.innerHTML = `<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" frameborder="0" allowfullscreen></iframe>`;
+        gradingMonitor.addEventListener('pointerdown', (e) => {
+            isDraggingSlider = true;
+            updateSplitFromClientX(e.clientX);
+        });
+
+        window.addEventListener('pointermove', (e) => {
+            if (!isDraggingSlider) return;
+            updateSplitFromClientX(e.clientX);
+        });
+
+        window.addEventListener('pointerup', () => {
+            isDraggingSlider = false;
+        });
+
+        gradeDivider.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') setSliderSplit(currentSplit - 4);
+            if (e.key === 'ArrowRight') setSliderSplit(currentSplit + 4);
+        });
+    }
+
+    const lutLabels = {
+        warm: 'PRO GRADE · WARM CINEMA',
+        teal: 'PRO GRADE · MOODY TEAL',
+        commercial: 'PRO GRADE · CRISP COMMERCIAL',
+        noir: 'PRO GRADE · FILM NOIR'
+    };
+
+    lutPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+            lutPills.forEach((p) => p.classList.remove('active'));
+            pill.classList.add('active');
+            const lut = pill.getAttribute('data-lut');
+            if (gradeAfter) gradeAfter.setAttribute('data-lut', lut);
+            if (afterLutLabel) afterLutLabel.textContent = lutLabels[lut] || 'PRO GRADE';
+        });
     });
-});
 
-closeLightbox.addEventListener('click', () => {
-    lightbox.style.display = 'none';
-    videoFrame.innerHTML = '';
-});
+    // -------------------- 6. INTERACTIVE SPECIALTIES SWITCHER --------------------
+    const craftData = {
+        restaurants: {
+            badge: 'RESTAURANTS & CAFES',
+            title: 'إبراز الشهية والتفاصيل بأسلوب سينمائي',
+            desc: 'لقطات مقربة سريعة الإيقاع (Speed Ramps)، مؤثرات صوتية حقيقية للطهي والصب، وتصحيح ألوان دافئ يجعل المشاهد يشعر بمذاق المنتج قبل زيارتك.',
+            features: [
+                'مؤثرات صوتية (ASMR & Foley) تعزز الإحساس بالمنتج',
+                'انتقالات إيقاعية متوافقة مع ترندات Reels و TikTok',
+                'تصحيح ألوان يبرز نضارة المكونات وفخامة المكان'
+            ],
+            image: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&q=80&w=1200',
+            filter: 'restaurants'
+        },
+        clinics: {
+            badge: 'MEDICAL & CLINICS',
+            title: 'بناء الثقة والاحترافية من أول مشاهدة',
+            desc: 'إخراج نظيف ومشرق ينقل جودة الرعاية الطبية والتقنيات الحديثة داخل العيادة، مع مونتاج رصين وكابشنز واضحة ترفع معدل الحجز والاستشارات.',
+            features: [
+                'تصحيح ألوان طبيعي ونقي يعكس النظافة والاعتمادية',
+                'عناوين توضيحية وتنسيق حديث للنتائج الطبية (Before / After)',
+                'هندسة صوتية واضحة للطبيب مع موسيقى خلفية هادئة'
+            ],
+            image: 'https://images.unsplash.com/photo-1638202993928-7267aad84c31?auto=format&fit=crop&q=80&w=1200',
+            filter: 'clinics'
+        },
+        'capcut-ai': {
+            badge: 'CREATORS & CAPCUT PRO',
+            title: 'إيقاع فيروسي مصمم خصيصاً لصنّاع المحتوى',
+            desc: 'توليف سريع يجمع بين قوة CapCut Pro وتقنيات المونتاج السينمائي، لرفع نسبة إكمال الفيديو (Completion Rate) وتحقيق أعلى انتشار عضوي.',
+            features: [
+                'هوك بصري وصوتي في أول 3 ثوانٍ يمنع التمرير',
+                'كابشنز متحركة متزامنة مع نبرة الصوت واللقطات',
+                'تسليم فوري متوافق مع أبعاد Reels و Shorts و TikTok'
+            ],
+            image: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&q=80&w=1200',
+            filter: 'capcut-ai'
+        }
+    };
 
-window.addEventListener('click', (e) => {
-    if (e.target === lightbox) {
-        lightbox.style.display = 'none';
-        videoFrame.innerHTML = '';
-    }
-});
+    const craftTabs = document.querySelectorAll('.craft-tab');
+    const craftBadge = document.getElementById('craft-badge');
+    const craftTitle = document.getElementById('craft-title');
+    const craftDesc = document.getElementById('craft-desc');
+    const craftFeatures = document.getElementById('craft-features');
+    const craftImage = document.getElementById('craft-image');
+    const craftJumpBtn = document.getElementById('craft-jump-btn');
 
-// --- Work Category Filter ---
-const filterBtns = document.querySelectorAll('.filter-btn');
-const workCardsAll = document.querySelectorAll('.work-card');
+    craftTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+            const key = tab.getAttribute('data-craft');
+            const item = craftData[key];
+            if (!item) return;
 
-filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        
-        const filterValue = btn.getAttribute('data-filter');
-        
-        workCardsAll.forEach(card => {
-            if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
-                card.classList.remove('hide');
-            } else {
-                card.classList.add('hide');
+            craftTabs.forEach((t) => {
+                t.classList.remove('active');
+                t.setAttribute('aria-selected', 'false');
+            });
+            tab.classList.add('active');
+            tab.setAttribute('aria-selected', 'true');
+
+            if (craftBadge) craftBadge.textContent = item.badge;
+            if (craftTitle) craftTitle.textContent = item.title;
+            if (craftDesc) craftDesc.textContent = item.desc;
+            if (craftImage) craftImage.src = item.image;
+            if (craftJumpBtn) craftJumpBtn.setAttribute('data-jump-filter', item.filter);
+
+            if (craftFeatures) {
+                craftFeatures.innerHTML = '';
+                item.features.forEach((feat) => {
+                    const li = document.createElement('li');
+                    const icon = document.createElement('i');
+                    icon.className = 'fa-solid fa-check';
+                    const text = document.createTextNode(` ${feat}`);
+                    li.appendChild(icon);
+                    li.appendChild(text);
+                    craftFeatures.appendChild(li);
+                });
             }
         });
     });
-});
 
-// --- Dynamic Firebase Fetch ---
-async function fetchPortfolioVideos() {
-    const grid = document.getElementById('dynamic-work-grid');
-    if (!grid) return;
-    
-    try {
-        const querySnapshot = await db.collection("videos").get();
-        if (!querySnapshot.empty) {
-            // مسح العناصر الثابتة إذا وجدت بيانات في القاعدة
+    if (craftJumpBtn) {
+        craftJumpBtn.addEventListener('click', () => {
+            const targetFilter = craftJumpBtn.getAttribute('data-jump-filter') || 'all';
+            applyWorkFilter(targetFilter);
+        });
+    }
+
+    // -------------------- 7. PORTFOLIO FILTER, LIGHTBOX & FIREBASE --------------------
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const lightbox = document.getElementById('lightbox');
+    const videoFrame = document.getElementById('video-frame');
+    const closeLightboxBtn = document.querySelector('.close-lightbox');
+
+    function openVideoLightbox(youtubeId) {
+        if (!lightbox || !videoFrame) return;
+        const safeId = encodeURIComponent(youtubeId);
+        videoFrame.innerHTML = `<iframe src="https://www.youtube.com/embed/${safeId}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+        lightbox.style.display = 'flex';
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeVideoLightbox() {
+        if (!lightbox || !videoFrame) return;
+        lightbox.style.display = 'none';
+        lightbox.setAttribute('aria-hidden', 'true');
+        videoFrame.innerHTML = '';
+        document.body.style.overflow = '';
+    }
+
+    if (closeLightboxBtn) {
+        closeLightboxBtn.addEventListener('click', closeVideoLightbox);
+    }
+    if (lightbox) {
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeVideoLightbox();
+        });
+    }
+
+    function applyWorkFilter(filterValue) {
+        filterBtns.forEach((b) => {
+            b.classList.toggle('active', b.getAttribute('data-filter') === filterValue);
+        });
+
+        const cards = document.querySelectorAll('#dynamic-work-grid .work-card');
+        cards.forEach((card) => {
+            const cat = card.getAttribute('data-category');
+            const matches = filterValue === 'all' || cat === filterValue;
+            card.classList.toggle('hide', !matches);
+        });
+    }
+
+    filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            applyWorkFilter(btn.getAttribute('data-filter'));
+        });
+    });
+
+    // Bind fallback cards to lightbox preview
+    document.querySelectorAll('#dynamic-work-grid .work-card').forEach((card) => {
+        card.addEventListener('click', () => {
+            openVideoLightbox('dQw4w9WgXcQ');
+        });
+    });
+
+    // Fetch dynamic portfolio videos from Firebase Firestore
+    async function fetchPortfolioVideos() {
+        const grid = document.getElementById('dynamic-work-grid');
+        if (!grid || typeof db === 'undefined') return;
+
+        try {
+            const querySnapshot = await db.collection('videos').get();
+            if (querySnapshot.empty) return;
+
             grid.innerHTML = '';
-            
-            // قاموس لترجمة التصنيفات
+
             const categoriesMap = {
-                'restaurants': 'مطاعم',
-                'clinics': 'عيادات طبية',
-                'cafes': 'كافيهات',
-                'other': 'أخرى'
+                'capcut-ai': 'CapCut Pro · Reels',
+                restaurants: 'مطاعم · Commercial',
+                clinics: 'عيادات طبية · Medical',
+                cafes: 'كافيهات · Lifestyle',
+                other: 'أعمال مختارة · Studio'
             };
 
+            const fallbackThumb = 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&q=80&w=1200';
             let isFirst = true;
+
             querySnapshot.forEach((docSnap) => {
                 const data = docSnap.data() || {};
                 const title = data.title || 'مشروع جديد';
                 const category = data.category || 'other';
-                const url = data.url || '#';
+                const url = data.url || '';
                 const platform = data.platform || 'other';
-                const thumbnailUrl = data.thumbnailUrl || 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&q=80&w=1200';
+                const thumbnailUrl = data.thumbnailUrl || fallbackThumb;
 
                 const card = document.createElement('div');
-                card.className = `work-card ${isFirst ? 'large' : ''} reveal-init is-visible`;
+                card.className = `work-card ${isFirst ? 'featured' : ''}`;
                 card.setAttribute('data-category', category);
-                
-                card.innerHTML = `
-                    <div class="card-inner">
-                        <img src="${thumbnailUrl}" alt="${title}" onerror="this.src='https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&q=80&w=1200'">
-                        <div class="card-overlay">
-                            <div class="card-meta">
-                                <span class="category">${categoriesMap[category] || category}</span>
-                                <h4 class="project-title">${title}</h4>
-                            </div>
-                            <div class="view-btn">
-                                <i class="fa-solid fa-play"></i>
-                            </div>
-                        </div>
-                    </div>
-                `;
-                
-                // Add Lightbox Event (YouTube) or Open Link (other platforms)
+
+                const mediaDiv = document.createElement('div');
+                mediaDiv.className = 'card-media';
+
+                const img = document.createElement('img');
+                img.src = thumbnailUrl;
+                img.alt = title;
+                img.className = 'project-img';
+                img.loading = 'lazy';
+                img.onerror = () => {
+                    img.src = fallbackThumb;
+                };
+
+                const scrim = document.createElement('div');
+                scrim.className = 'card-scrim';
+
+                const playBtn = document.createElement('div');
+                playBtn.className = 'play-glass-btn';
+                playBtn.setAttribute('aria-label', 'تشغيل الفيديو');
+                playBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
+
+                mediaDiv.appendChild(img);
+                mediaDiv.appendChild(scrim);
+                mediaDiv.appendChild(playBtn);
+
+                const infoDiv = document.createElement('div');
+                infoDiv.className = 'card-info';
+
+                const catSpan = document.createElement('span');
+                catSpan.className = 'category-tag';
+                catSpan.textContent = categoriesMap[category] || category;
+
+                const titleEl = document.createElement('h3');
+                titleEl.className = 'project-title';
+                titleEl.textContent = title;
+
+                infoDiv.appendChild(catSpan);
+                infoDiv.appendChild(titleEl);
+
+                card.appendChild(mediaDiv);
+                card.appendChild(infoDiv);
+
                 card.addEventListener('click', () => {
                     if (platform === 'youtube' && data.videoId) {
-                        lightbox.style.display = 'flex';
-                        videoFrame.innerHTML = `<iframe src="https://www.youtube.com/embed/${data.videoId}?autoplay=1" frameborder="0" allowfullscreen></iframe>`;
-                    } else if (url && url !== '#') {
-                        window.open(url, '_blank');
+                        openVideoLightbox(data.videoId);
+                    } else if (url && /^https?:\/\//i.test(url)) {
+                        window.open(url, '_blank', 'noopener,noreferrer');
                     }
                 });
-                
+
                 grid.appendChild(card);
                 isFirst = false;
             });
-            
-            // Re-bind filter events to new cards
-            const newCards = document.querySelectorAll('.work-card');
-            filterBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const filterValue = btn.getAttribute('data-filter');
-                    newCards.forEach(c => {
-                        if (filterValue === 'all' || c.getAttribute('data-category') === filterValue) {
-                            c.classList.remove('hide');
-                        } else {
-                            c.classList.add('hide');
-                        }
-                    });
-                });
-            });
-            
-            // Re-bind Hover Effects for new cards (desktop only)
-            if (!isTouchDevice && cursor) {
-                newCards.forEach(item => {
-                    item.addEventListener('mouseenter', () => {
-                        cursor.style.width = '40px';
-                        cursor.style.height = '40px';
-                        cursor.style.background = 'rgba(255,255,255,0.1)';
-                        cursor.style.backdropFilter = 'blur(2px)';
-                        cursor.style.border = '1px solid white';
-                    });
-                    item.addEventListener('mouseleave', () => {
-                        cursor.style.width = '10px';
-                        cursor.style.height = '10px';
-                        cursor.style.background = 'white';
-                        cursor.style.backdropFilter = 'none';
-                        cursor.style.border = 'none';
-                    });
-                });
+
+            // Re-apply active filter if user already picked one
+            const activeBtn = document.querySelector('.filter-btn.active');
+            if (activeBtn) {
+                applyWorkFilter(activeBtn.getAttribute('data-filter'));
             }
+        } catch (err) {
+            console.log('استخدام الأعمال الافتراضية لعدم توفر اتصال بقاعدة البيانات حالياً.');
         }
-    } catch(e) {
-        console.log("استخدام الفيديوهات الثابتة لعدم وجود إعدادات Firebase بعد.");
     }
-}
 
-fetchPortfolioVideos();
+    fetchPortfolioVideos();
 
-// --- Social Contact Modal (زر "ابدأ الآن") ---
-const startNowBtn = document.getElementById('start-now-btn');
-const socialModal = document.getElementById('social-modal');
-const socialModalClose = document.getElementById('social-modal-close');
+    // -------------------- 8. SOCIAL CONTACT MODAL --------------------
+    const startNowBtn = document.getElementById('start-now-btn');
+    const heroStartBtn = document.getElementById('hero-start-btn');
+    const socialModal = document.getElementById('social-modal');
+    const socialModalClose = document.getElementById('social-modal-close');
 
-function openSocialModal() {
-    socialModal.classList.add('active');
-    document.body.style.overflow = 'hidden';
-}
+    function openSocialModal() {
+        if (!socialModal) return;
+        socialModal.classList.add('active');
+        socialModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
 
-function closeSocialModal() {
-    socialModal.classList.remove('active');
-    document.body.style.overflow = '';
-}
+    function closeSocialModal() {
+        if (!socialModal) return;
+        socialModal.classList.remove('active');
+        socialModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
 
-if (startNowBtn && socialModal) {
-    startNowBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        openSocialModal();
+    [startNowBtn, heroStartBtn].forEach((btn) => {
+        if (btn) {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                openSocialModal();
+            });
+        }
     });
-}
 
-if (socialModalClose) {
-    socialModalClose.addEventListener('click', closeSocialModal);
-}
+    if (socialModalClose) {
+        socialModalClose.addEventListener('click', closeSocialModal);
+    }
 
-if (socialModal) {
-    // إغلاق عند الضغط على الخلفية
-    socialModal.addEventListener('click', (e) => {
-        if (e.target === socialModal) {
+    if (socialModal) {
+        socialModal.addEventListener('click', (e) => {
+            if (e.target === socialModal) closeSocialModal();
+        });
+    }
+
+    // Close modals & drawer on Escape
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
             closeSocialModal();
+            closeStoryModal();
+            closeVideoLightbox();
+            toggleDrawer(false);
         }
     });
-}
-
-// إغلاق بزر Escape
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && socialModal && socialModal.classList.contains('active')) {
-        closeSocialModal();
-    }
 });
-
-
-
-
-
-
